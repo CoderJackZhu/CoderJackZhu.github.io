@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" width="1080" height="620">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2F6F5E"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#78716C"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1080" height="620" rx="16" fill="#FAF9F6" stroke="#E7E5E4" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="40" y="46" class="sans" font-size="22" font-weight="700" fill="#1C1917">四层轻量个人 Agent 工作流架构</text>
+  <text x="1040" y="46" text-anchor="end" class="sans" font-size="13" fill="#78716C">实线：显式读写与验证 · 虚线：按需只读检索</text>
+
+  <!-- Layer 0: Human -->
+  <g transform="translate(240, 74)">
+    <rect width="600" height="72" rx="12" fill="#1C1917"/>
+    <text x="300" y="31" text-anchor="middle" class="sans" font-size="17" font-weight="700" fill="#FAF9F6">人（决策与验收闸门）</text>
+    <text x="300" y="54" text-anchor="middle" class="sans" font-size="13" fill="#D6D3D1">提需求 · 看 git diff · 审阅只读结果看板 · 授权提交 / 发布</text>
+  </g>
+
+  <!-- Connectors from Human to 3 middle columns -->
+  <path d="M 380 146 L 380 176 L 195 176 L 195 202" fill="none" stroke="#78716C" stroke-width="1.8" marker-end="url(#arrowGray)"/>
+  <path d="M 540 146 L 540 202" fill="none" stroke="#78716C" stroke-width="1.8" marker-end="url(#arrowGray)"/>
+  <path d="M 700 146 L 700 176 L 885 176 L 885 202" fill="none" stroke="#2F6F5E" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+
+  <!-- Middle Column 1: Rules & Index -->
+  <g transform="translate(40, 206)">
+    <rect width="310" height="206" rx="12" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.5"/>
+    <rect width="310" height="40" rx="12" fill="#F5F5F4"/>
+    <rect y="28" width="310" height="12" fill="#F5F5F4"/>
+    <text x="18" y="26" class="sans" font-size="15" font-weight="700" fill="#1C1917">② 规则与按需索引</text>
+
+    <rect x="16" y="54" width="278" height="62" rx="8" fill="#FAF9F6" stroke="#E7E5E4"/>
+    <text x="28" y="76" class="mono" font-size="13" font-weight="700" fill="#1C1917">AGENTS.md（单仓唯一真值）</text>
+    <text x="28" y="98" class="sans" font-size="12.5" fill="#57534E">CLAUDE.md 仅作引用，避免规则分叉</text>
+
+    <rect x="16" y="128" width="278" height="62" rx="8" fill="#FAF9F6" stroke="#E7E5E4"/>
+    <text x="28" y="150" class="sans" font-size="13.5" font-weight="700" fill="#1C1917">20 行常驻索引表</text>
+    <text x="28" y="172" class="sans" font-size="12.5" fill="#57534E">只写“提到什么 → 读哪页”，日常开发不读</text>
+  </g>
+
+  <!-- Middle Column 2: Capabilities -->
+  <g transform="translate(385, 206)">
+    <rect width="310" height="206" rx="12" fill="#FFFFFF" stroke="#B7DDD0" stroke-width="1.5"/>
+    <rect width="310" height="40" rx="12" fill="#E6F2EE"/>
+    <rect y="28" width="310" height="12" fill="#E6F2EE"/>
+    <text x="18" y="26" class="sans" font-size="15" font-weight="700" fill="#1D4D40">③ 能力与检索层</text>
+
+    <rect x="16" y="54" width="278" height="42" rx="8" fill="#F4F9F7" stroke="#D1EAE0"/>
+    <text x="28" y="79" class="sans" font-size="13" fill="#1C1917"><tspan font-weight="700">精简 Skill</tspan>：仅留跨项目高频流程</text>
+
+    <rect x="16" y="104" width="278" height="42" rx="8" fill="#F4F9F7" stroke="#D1EAE0"/>
+    <text x="28" y="129" class="sans" font-size="13" fill="#1C1917"><tspan font-weight="700">只读 MCP</tspan>：Basic Memory 搜索与读取</text>
+
+    <rect x="16" y="154" width="278" height="38" rx="8" fill="#FAF9F6" stroke="#E7E5E4"/>
+    <text x="28" y="177" class="sans" font-size="13" fill="#57534E"><tspan font-weight="700" fill="#1C1917">确定性 Hooks</tspan>：通知、格式与安全检查</text>
+  </g>
+
+  <!-- Middle Column 3: Multi-Agent Execution -->
+  <g transform="translate(730, 206)">
+    <rect width="310" height="206" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+    <rect width="310" height="40" rx="12" fill="#FEF3C7"/>
+    <rect y="28" width="310" height="12" fill="#FEF3C7"/>
+    <text x="18" y="26" class="sans" font-size="15" font-weight="700" fill="#92400E">④ 多 Agent 按需分工</text>
+
+    <rect x="16" y="54" width="278" height="42" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+    <text x="28" y="79" class="sans" font-size="13" fill="#1C1917"><tspan font-weight="700">强模型</tspan>：方案设计、边界冻结、Review</text>
+
+    <rect x="16" y="104" width="278" height="42" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+    <text x="28" y="129" class="sans" font-size="13" fill="#1C1917"><tspan font-weight="700">主力 Coding</tspan>：清上下文后实现与测试</text>
+
+    <rect x="16" y="154" width="278" height="38" rx="8" fill="#FAF9F6" stroke="#E7E5E4"/>
+    <text x="28" y="177" class="sans" font-size="13" fill="#57534E"><tspan font-weight="700" fill="#1C1917">轻量 / 网关</tspan>：批处理与统一 Skill 分发</text>
+  </g>
+
+  <!-- Connectors to Truth Layer -->
+  <path d="M 195 412 L 195 458" fill="none" stroke="#78716C" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrowGray)"/>
+  <text x="206" y="442" class="sans" font-size="12" fill="#78716C">按需定位</text>
+
+  <path d="M 540 412 L 540 458" fill="none" stroke="#2F6F5E" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrowGreen)"/>
+  <text x="552" y="442" class="sans" font-size="12" fill="#2F6F5E">只读检索</text>
+
+  <path d="M 885 412 L 885 458" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <text x="896" y="442" class="sans" font-size="12" fill="#B45309">显式编辑 + checkpoint</text>
+
+  <!-- Layer 1: Local Truth Layer -->
+  <g transform="translate(40, 462)">
+    <rect width="1000" height="122" rx="12" fill="#FFFFFF" stroke="#2F6F5E" stroke-width="2"/>
+    <text x="24" y="34" class="sans" font-size="16" font-weight="700" fill="#1C1917">① 本地真值层：纯文本 Markdown 资料库 + 本地 Git 版本检查点</text>
+    <text x="976" y="34" text-anchor="end" class="mono" font-size="12.5" fill="#2F6F5E">改前 checkpoint → 编辑 → diff → 改后 checkpoint</text>
+
+    <!-- 5 physical separation pills -->
+    <g transform="translate(24, 52)">
+      <rect width="178" height="50" rx="8" fill="#F4F9F7" stroke="#B7DDD0"/>
+      <text x="89" y="22" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#1D4D40">客观事实 facts/</text>
+      <text x="89" y="40" text-anchor="middle" class="sans" font-size="11.5" fill="#57534E">保留原日期、指标与证据</text>
+    </g>
+    <g transform="translate(218, 52)">
+      <rect width="178" height="50" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+      <text x="89" y="22" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#92400E">分析 reflections/</text>
+      <text x="89" y="40" text-anchor="middle" class="sans" font-size="11.5" fill="#78716C">本人解释与 AI 推测分开放</text>
+    </g>
+    <g transform="translate(412, 52)">
+      <rect width="178" height="50" rx="8" fill="#F5F5F4" stroke="#D6D3D1"/>
+      <text x="89" y="22" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#44403C">候选建议 plans/</text>
+      <text x="89" y="40" text-anchor="middle" class="sans" font-size="11.5" fill="#78716C">未采纳前不写成原则</text>
+    </g>
+    <g transform="translate(606, 52)">
+      <rect width="178" height="50" rx="8" fill="#F4F9F7" stroke="#B7DDD0"/>
+      <text x="89" y="22" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#1D4D40">已作决定 decisions/</text>
+      <text x="89" y="40" text-anchor="middle" class="sans" font-size="11.5" fill="#57534E">记录取舍依据与边界</text>
+    </g>
+    <g transform="translate(800, 52)">
+      <rect width="176" height="50" rx="8" fill="#F4F9F7" stroke="#B7DDD0"/>
+      <text x="88" y="22" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#1D4D40">复用方法 methods/</text>
+      <text x="88" y="40" text-anchor="middle" class="sans" font-size="11.5" fill="#57534E">跑通且可复用的做法</text>
+    </g>
+  </g>
+</svg>

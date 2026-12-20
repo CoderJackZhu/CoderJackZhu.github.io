@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 390" width="1080" height="390">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2F6F5E"/>
+    </marker>
+  </defs>
+
+  <rect width="1080" height="390" rx="16" fill="#FAF9F6" stroke="#E7E5E4" stroke-width="1.5"/>
+  <text x="40" y="44" class="sans" font-size="20" font-weight="700" fill="#1C1917">一次典型的多 Agent 协作闭环（以复杂任务为例）</text>
+  <text x="1040" y="44" text-anchor="end" class="sans" font-size="13" fill="#78716C">把设计与执行拆开，防止长对话噪声拖垮实现质量</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(40, 82)">
+    <rect width="215" height="256" rx="12" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.5"/>
+    <circle cx="32" cy="34" r="14" fill="#2F6F5E"/>
+    <text x="32" y="39" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="56" y="39" class="sans" font-size="16" font-weight="700" fill="#1C1917">方案与边界</text>
+    <line x1="18" y1="58" x2="197" y2="58" stroke="#E7E5E4"/>
+    <text x="18" y="84" class="sans" font-size="13" font-weight="600" fill="#2F6F5E">强模型（长上下文）</text>
+    <text x="18" y="112" class="sans" font-size="13" fill="#57534E">• 讨论方案与取舍</text>
+    <text x="18" y="138" class="sans" font-size="13" fill="#57534E">• 划清改动与红线</text>
+    <text x="18" y="164" class="sans" font-size="13" fill="#57534E">• 多轮独立 Review</text>
+    <rect x="16" y="194" width="183" height="44" rx="8" fill="#F4F9F7"/>
+    <text x="107" y="213" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#1D4D40">产出：冻结设计稿</text>
+    <text x="107" y="230" text-anchor="middle" class="mono" font-size="11.5" fill="#57534E">design.md</text>
+  </g>
+
+  <line x1="255" y1="210" x2="294" y2="210" stroke="#2F6F5E" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(302, 82)">
+    <rect width="215" height="256" rx="12" fill="#FFFFFF" stroke="#B7DDD0" stroke-width="1.5"/>
+    <circle cx="32" cy="34" r="14" fill="#2F6F5E"/>
+    <text x="32" y="39" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="56" y="39" class="sans" font-size="16" font-weight="700" fill="#1C1917">清理上下文</text>
+    <line x1="18" y1="58" x2="197" y2="58" stroke="#E7E5E4"/>
+    <text x="18" y="84" class="sans" font-size="13" font-weight="600" fill="#2F6F5E">只传最小必要信息</text>
+    <text x="18" y="112" class="sans" font-size="13" fill="#57534E">• 丢弃设计期废话</text>
+    <text x="18" y="138" class="sans" font-size="13" fill="#57534E">• 不带无关个人记忆</text>
+    <text x="18" y="164" class="sans" font-size="13" fill="#57534E">• 不带无关凭据秘密</text>
+    <rect x="16" y="194" width="183" height="44" rx="8" fill="#F4F9F7"/>
+    <text x="107" y="213" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#1D4D40">输入：单仓 AGENTS.md</text>
+    <text x="107" y="230" text-anchor="middle" class="mono" font-size="11.5" fill="#57534E">+ 冻结任务边界</text>
+  </g>
+
+  <line x1="517" y1="210" x2="556" y2="210" stroke="#2F6F5E" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(564, 82)">
+    <rect width="215" height="256" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+    <circle cx="32" cy="34" r="14" fill="#B45309"/>
+    <text x="32" y="39" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="56" y="39" class="sans" font-size="16" font-weight="700" fill="#1C1917">实现与测试</text>
+    <line x1="18" y1="58" x2="197" y2="58" stroke="#E7E5E4"/>
+    <text x="18" y="84" class="sans" font-size="13" font-weight="600" fill="#92400E">主力 Coding / 轻量模型</text>
+    <text x="18" y="112" class="sans" font-size="13" fill="#57534E">• 跨文件实现改动</text>
+    <text x="18" y="138" class="sans" font-size="13" fill="#57534E">• 跑通单元与构建检查</text>
+    <text x="18" y="164" class="sans" font-size="13" fill="#57534E">• 机械活走低成本模型</text>
+    <rect x="16" y="194" width="183" height="44" rx="8" fill="#FFFBEB"/>
+    <text x="107" y="213" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#92400E">产出：真实 diff</text>
+    <text x="107" y="230" text-anchor="middle" class="mono" font-size="11.5" fill="#78716C">+ 测试通过日志</text>
+  </g>
+
+  <line x1="779" y1="210" x2="818" y2="210" stroke="#2F6F5E" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 4 -->
+  <g transform="translate(826, 82)">
+    <rect width="214" height="256" rx="12" fill="#1C1917"/>
+    <circle cx="32" cy="34" r="14" fill="#E6F2EE"/>
+    <text x="32" y="39" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#1D4D40">4</text>
+    <text x="56" y="39" class="sans" font-size="16" font-weight="700" fill="#FAF9F6">人工验收</text>
+    <line x1="18" y1="58" x2="196" y2="58" stroke="#44403C"/>
+    <text x="18" y="84" class="sans" font-size="13" font-weight="600" fill="#A7F3D0">人做最终决定</text>
+    <text x="18" y="112" class="sans" font-size="13" fill="#D6D3D1">• 检查核心差异与边界</text>
+    <text x="18" y="138" class="sans" font-size="13" fill="#D6D3D1">• 确认无副作用越权</text>
+    <text x="18" y="164" class="sans" font-size="13" fill="#D6D3D1">• 手动授权提交 / 发布</text>
+    <rect x="16" y="194" width="182" height="44" rx="8" fill="#292524"/>
+    <text x="107" y="213" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#FAF9F6">沉淀：仅长期有效经验</text>
+    <text x="107" y="230" text-anchor="middle" class="mono" font-size="11.5" fill="#A8A29E">写回 Markdown</text>
+  </g>
+</svg>

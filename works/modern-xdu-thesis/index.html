@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="generator" content="Astro v6.4.8"><!-- Canonical URL --><link rel="canonical" href="https://www.jackzhu.top/works/modern-xdu-thesis/"><!-- Primary Meta Tags --><title>modern-xdu-thesis | Jack&#39;s Blog</title><meta name="title" content="modern-xdu-thesis | Jack's Blog"><meta name="description" content="西安电子科技大学学位论文 Typst 模板，覆盖本科、硕士、博士论文及开题/中期等配套材料，已收录至 Typst Universe。"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://www.jackzhu.top/works/modern-xdu-thesis/"><meta property="og:title" content="modern-xdu-thesis | Jack's Blog"><meta property="og:description" content="西安电子科技大学学位论文 Typst 模板，覆盖本科、硕士、博士论文及开题/中期等配套材料，已收录至 Typst Universe。"><meta property="og:image" content="https://www.jackzhu.top/works/modern-xdu-thesis-preview.png"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://www.jackzhu.top/works/modern-xdu-thesis/"><meta property="twitter:title" content="modern-xdu-thesis | Jack's Blog"><meta property="twitter:description" content="西安电子科技大学学位论文 Typst 模板，覆盖本科、硕士、博士论文及开题/中期等配套材料，已收录至 Typst Universe。"><meta property="twitter:image" content="https://www.jackzhu.top/works/modern-xdu-thesis-preview.png"><!-- PageFind --><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><!-- Baidu Analytics --><script>
+  var _hmt = _hmt || [];
+  (function () {
+    var hm = document.createElement("script");
+    hm.src = "https://hm.baidu.com/hm.js?2a8dc97b4173a5cf5b6a570b541c0233";
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(hm, s);
+  })();
+</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CAqDO0tx.js"></script><script>
+  function init() {
+    preloadTheme();
+    onScroll();
+    animate();
+    addCopyCodeButtons();
+
+    const backToTop = document.getElementById("back-to-top");
+    if (backToTop && !backToTop.dataset.bound) {
+      backToTop.dataset.bound = "true";
+      backToTop.addEventListener("click", (event) => scrollToTop(event));
+    }
+
+    const backToPrev = document.getElementById("back-to-prev");
+    if (backToPrev && !backToPrev.dataset.bound) {
+      backToPrev.dataset.bound = "true";
+      backToPrev.addEventListener("click", () => window.history.back());
+    }
+
+    if (!window.__headScrollBound) {
+      window.__headScrollBound = true;
+      document.addEventListener("scroll", onScroll, { passive: true });
+    }
+  }
+
+  function animate() {
+    const animateElements = document.querySelectorAll(".animate");
+
+    animateElements.forEach((element, index) => {
+      setTimeout(() => {
+        element.classList.add("show");
+      }, index * 100);
+    });
+  }
+
+  function onScroll() {
+    if (window.scrollY > 0) {
+      document.documentElement.classList.add("scrolled");
+    } else {
+      document.documentElement.classList.remove("scrolled");
+    }
+  }
+
+  function scrollToTop(event) {
+    event.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }
+
+  function toggleTheme(dark) {
+    const css = document.createElement("style");
+
+    css.appendChild(
+      document.createTextNode(
+        `* {
+             -webkit-transition: none !important;
+             -moz-transition: none !important;
+             -o-transition: none !important;
+             -ms-transition: none !important;
+             transition: none !important;
+          }
+        `,
+      ),
+    );
+
+    document.head.appendChild(css);
+
+    if (dark) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+
+    window.getComputedStyle(css).opacity;
+    document.head.removeChild(css);
+  }
+
+  function preloadTheme() {
+    const userTheme = localStorage.theme;
+
+    if (userTheme === "light" || userTheme === "dark") {
+      toggleTheme(userTheme === "dark");
+    } else {
+      // 浅色为默认，不跟随系统深色偏好
+      toggleTheme(false);
+    }
+  }
+
+  function addCopyCodeButtons() {
+    let copyButtonLabel = "📋";
+    let codeBlocks = Array.from(document.querySelectorAll("pre"));
+
+    async function copyCode(codeBlock, copyButton) {
+      const codeText = codeBlock.innerText;
+      const buttonText = copyButton.innerText;
+      const textToCopy = codeText.replace(buttonText, "");
+
+      await navigator.clipboard.writeText(textToCopy);
+      copyButton.innerText = "✅";
+
+      setTimeout(() => {
+        copyButton.innerText = copyButtonLabel;
+      }, 2000);
+    }
+
+    for (let codeBlock of codeBlocks) {
+      const wrapper = document.createElement("div");
+      wrapper.style.position = "relative";
+
+      const copyButton = document.createElement("button");
+      copyButton.innerText = copyButtonLabel;
+      copyButton.classList = "copy-code";
+
+      codeBlock.setAttribute("tabindex", "0");
+      codeBlock.appendChild(copyButton);
+
+      codeBlock.parentNode.insertBefore(wrapper, codeBlock);
+      wrapper.appendChild(codeBlock);
+
+      copyButton?.addEventListener("click", async () => {
+        await copyCode(codeBlock, copyButton);
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => init());
+  document.addEventListener("astro:after-swap", () => init());
+  preloadTheme();
+</script><link rel="stylesheet" href="/_astro/Layout.BnBGoEwR.css"></head> <body> <noscript> <style>
+        .animate {
+          opacity: 1;
+          transform: none;
+        }
+      </style> </noscript> <div class="site"> <header class="site-header" data-astro-transition-persist="astro-l7r54iwe-1"> <a class="brand" href="/">Jack&#39;s Blog</a> <nav class="site-nav" aria-label="主导航"> <div class="nav-links"> <a href="/works/" aria-current="page"> 作品 </a><a href="/blog/"> 文章 </a><a href="/link/"> 友链 </a><a href="/about/"> 关于 </a><a href="https://github.com/CoderJackZhu" target="_blank" rel="noopener noreferrer"> GitHub </a> </div> <div class="nav-actions"> <button id="magnifying-glass" class="search" aria-label="搜索" title="搜索"> <svg viewBox="0 0 24 24" aria-hidden="true"> <circle cx="11" cy="11" r="6.5"></circle> <path d="m16 16 4 4"></path> </svg> </button> <button id="theme-toggle" class="theme-toggle" aria-label="切换为深色模式" title="切换为深色模式"> <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"> <path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.5 8.5 0 1 0 20.4 15.2Z"></path> </svg> <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"> <circle cx="12" cy="12" r="3.5"></circle> <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path> </svg> </button> </div> </nav> </header> <script>
+  (() => {
+    const header = document.querySelector(".site-header");
+    const syncNavigation = () => {
+      header?.querySelectorAll(".nav-links a").forEach((link) => {
+        const url = new URL(link.href);
+        if (
+          url.origin === location.origin &&
+          location.pathname.startsWith(url.pathname)
+        ) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+    if (header && !header.dataset.navigationBound) {
+      header.dataset.navigationBound = "true";
+      document.addEventListener("astro:page-load", syncNavigation);
+    }
+    syncNavigation();
+    const themeToggle = document.getElementById("theme-toggle");
+    if (themeToggle) {
+      const syncThemeToggle = () => {
+        const dark = document.documentElement.classList.contains("dark");
+        const label = dark ? "切换为浅色模式" : "切换为深色模式";
+        themeToggle.setAttribute("aria-label", label);
+        themeToggle.setAttribute("title", label);
+        themeToggle.setAttribute("aria-pressed", String(dark));
+      };
+
+      if (!themeToggle.dataset.themeBound) {
+        themeToggle.dataset.themeBound = "true";
+        themeToggle.addEventListener("click", () => {
+          const dark = !document.documentElement.classList.contains("dark");
+          document.documentElement.classList.toggle("dark", dark);
+          localStorage.setItem("theme", dark ? "dark" : "light");
+          syncThemeToggle();
+        });
+      }
+
+      syncThemeToggle();
+    }
+  })();
+</script> <main data-pagefind-body>  <article class="work-detail"> <a class="article-back" href="/works/" data-pagefind-ignore>← 全部作品</a> <header class="work-detail-header"> <div> <p class="eyebrow">开源模板 · 2026</p><h1 data-pagefind-meta="title"> modern-xdu-thesis </h1><p class="work-lead">西安电子科技大学学位论文 Typst 模板，覆盖本科、硕士、博士论文及开题/中期等配套材料，已收录至 Typst Universe。</p> </div> <div class="work-detail-actions" data-pagefind-ignore> <a class="action-link action-link-primary" href="https://typst.app/universe/package/modern-xdu-thesis" target="_blank" rel="noopener noreferrer"> Typst Universe <span aria-hidden="true">↗</span> </a><a class="action-link" href="https://github.com/CoderJackZhu/modern-xdu-thesis" target="_blank" rel="noopener noreferrer"> 查看源码 <span aria-hidden="true">↗</span> </a><span class="work-status">Typst Universe 已收录</span> </div> </header> <figure class="work-figure"> <img src="/works/modern-xdu-thesis-preview.png" alt="modern-xdu-thesis 硕士学位论文排版预览：封面、目录与正文版式" width="1595" height="753" decoding="async" data-pagefind-meta="image[src], image_alt[alt]"><figcaption>硕士学位论文默认模板的封面、目录与正文渲染预览。所有示例字段均为虚构样例。</figcaption> </figure> <div class="work-detail-grid"> <nav class="work-outline" aria-label="作品目录" data-pagefind-ignore> <p class="eyebrow">本页内容</p><a href="#为什么做这套模板">为什么做这套模板</a><a href="#覆盖范围与核心特性">覆盖范围与核心特性</a><a href="#规范核对与发布边界">规范核对与发布边界</a><a href="#快速开始">快速开始</a> </nav> <div class="prose work-prose"><h2 id="为什么做这套模板">为什么做这套模板</h2>
+<p>写学位论文时，Word 容易在长文档的编号、交叉引用和目录里串位，LaTeX 的编译链和环境配置又偏重。Typst 编译几乎瞬时、语法轻量，但当时缺少一套按西安电子科技大学最新规范校对过、能直接通过 <code>typst init</code> 开箱即用的完整模板。</p>
+<p><code>modern-xdu-thesis</code> 以学校发布的 Word / LaTeX 模板与《撰写要求》为依据，把本科、硕士和博士论文以及开题、中期等配套材料的版式做成可维护的 Typst 包，并提交合并进了官方 <a href="https://typst.app/universe/package/modern-xdu-thesis">Typst Universe</a>。</p>
+<h2 id="覆盖范围与核心特性">覆盖范围与核心特性</h2>
+<ul>
+<li><strong>本科与研究生独立版式</strong>：本科与硕博采用各自的版心尺寸、行距、页眉页码与前置页规则，彼此解耦。</li>
+<li><strong>学术 / 专业学位与盲审模式</strong>：通过参数切换学术与专业学位字段；开启 <code>blind: true</code> 自动隐去封面、题名页、学号、致谢与 PDF 元数据中的作者身份信息。</li>
+<li><strong>自动编号与参考文献</strong>：图表公式按章自动编号，内置 GB/T 7714-2015 参考文献样式，自动区分中文「等」与英文「et al.」。</li>
+<li><strong>零内置字体包</strong>：不打包受版权限制的字体文件，优先调用系统自带宋体、黑体与 Times New Roman，并提供跨平台回退链。</li>
+</ul>
+<h2 id="规范核对与发布边界">规范核对与发布边界</h2>
+<p>学位论文模板最难的不是画出一个「长得像」的封面，而是处理边界条件和合规边界：</p>
+<ul>
+<li><strong>字段校验与中文报错</strong>：对必填字段、固定单行槽位、长题目折行越界和超深标题层级做编译期检查，直接给出中文报错提示，避免静默跑版。</li>
+<li><strong>交叉核对与差异透明</strong>：抽查对比了多份公开成品论文与官方 Word 模板，所有无法完全逐行一致的字体度量差异和已知边界都在仓库文档中逐条列出。</li>
+<li><strong>标识素材合规</strong>：学校官方校名标准字与校徽的再分发条款不可得，包内不附带这两项素材，提供占位框与官方获取指引。</li>
+</ul>
+<h2 id="快速开始">快速开始</h2>
+<p>安装 Typst 后，一条命令即可初始化硕士论文项目：</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:var(--astro-code-token-function)">typst</span><span style="color:var(--astro-code-token-string)"> init</span><span style="color:var(--astro-code-token-string)"> @preview/modern-xdu-thesis:0.3.1</span><span style="color:var(--astro-code-token-string)"> my-thesis</span></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">cd</span><span style="color:var(--astro-code-token-string)"> my-thesis</span><span style="color:var(--astro-code-token-punctuation)"> &#x26;&#x26;</span><span style="color:var(--astro-code-token-function)"> typst</span><span style="color:var(--astro-code-token-string)"> compile</span><span style="color:var(--astro-code-token-string)"> thesis.typ</span></span></code></pre>
+<p>本科、博士及开题/中期报告的独立入口、最新开发版本与发布记录见 <a href="https://github.com/CoderJackZhu/modern-xdu-thesis">GitHub 仓库</a>。</p></div> </div>  <div class="work-end" data-pagefind-ignore> <a href="/works/">← 浏览全部作品</a><a href="/about/">关于作者 →</a> </div> </article>  </main> <footer class="site-footer"> <nav class="footer-row footer-links" aria-label="页脚链接"> <a href="/atom.xml"> RSS </a><a href="/sitemap-index.xml"> Sitemap </a><a href="https://github.com/CoderJackZhu" target="_blank" rel="noopener noreferrer"> GitHub </a><a href="https://www.zhihu.com/people/zhu-yijie-51" target="_blank" rel="noopener noreferrer"> 知乎 </a><a href="https://space.bilibili.com/355295657" target="_blank" rel="noopener noreferrer"> B站 </a><a href="/link/"> 友链 </a><a href="/photos/"> 照片 </a> </nav> <div class="footer-row footer-stats"> <span id="site-runtime">本站已运行 …</span>  <span id="busuanzi_container_site_uv" hidden>访客数 <span id="busuanzi_value_site_uv"></span> 人</span> <span id="busuanzi_container_site_pv" hidden>总访问量 <span id="busuanzi_value_site_pv"></span> 次</span>  </div> <div class="footer-row footer-meta"> <span>© 2020–2026 Jack</span> <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">陕ICP备2023003055号-1</a> <a href="https://www.upyun.com/" target="_blank" rel="noopener noreferrer">本网站由又拍云提供加速服务</a> </div> <script type="module">typeof window<"u"&&window.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("back-to-top");e&&e.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"})})});</script> <button id="back-to-top" class="back-to-top" type="button">↑ 返回顶部</button> </footer> <script>(function(){const since = "2020-10-26";
+
+    (() => {
+      const updateRuntime = () => {
+        const el = document.getElementById("site-runtime");
+        if (!el) return;
+        const start = new Date(since);
+        const days = Math.floor((Date.now() - start.getTime()) / 86400000);
+        const y = Math.floor(days / 365);
+        const d = days % 365;
+        el.textContent = `本站已运行 ${y} 年 ${d} 天`;
+      };
+      updateRuntime();
+      if (!window.__siteRuntimeBound) {
+        window.__siteRuntimeBound = true;
+        document.addEventListener("astro:after-swap", updateRuntime);
+      }
+    })();
+  })();</script> <script>
+    (() => {
+      const applyCounts = (uvVal, pvVal) => {
+        const uvBox = document.getElementById("busuanzi_container_site_uv");
+        const pvBox = document.getElementById("busuanzi_container_site_pv");
+        const uv = document.getElementById("busuanzi_value_site_uv");
+        const pv = document.getElementById("busuanzi_value_site_pv");
+        if (uvBox && uv && uvVal) {
+          uv.textContent = String(uvVal);
+          uvBox.hidden = false;
+        }
+        if (pvBox && pv && pvVal) {
+          pv.textContent = String(pvVal);
+          pvBox.hidden = false;
+        }
+      };
+
+      const fetchCount = () => {
+        if (window.__busuanziLastData) {
+          applyCounts(window.__busuanziLastData.site_uv, window.__busuanziLastData.site_pv);
+        }
+        const cb = "BusuanziCallback_" + Math.floor(1e12 * Math.random());
+        const s = document.createElement("script");
+        const cleanup = () => {
+          try { delete window[cb]; } catch (e) {}
+          s.remove();
+        };
+        window[cb] = (data) => {
+          try {
+            if (data && (data.site_uv || data.site_pv)) {
+              window.__busuanziLastData = data;
+              applyCounts(data.site_uv, data.site_pv);
+            }
+          } catch (e) {}
+          cleanup();
+        };
+        s.onerror = cleanup;
+        s.src = "https://busuanzi.ibruce.info/busuanzi?jsonpCallback=" + cb;
+        s.async = true;
+        document.head.appendChild(s);
+      };
+
+      fetchCount();
+      if (!window.__busuanziBound) {
+        window.__busuanziBound = true;
+        document.addEventListener("astro:after-swap", fetchCount);
+      }
+    })();
+  </script> </div> <aside data-pagefind-ignore> <div id="backdrop" class="search-backdrop invisible" data-astro-transition-persist="astro-3snakcvo-2"> <div id="pagefind-container" class="search-modal"> <div id="search" class="pagefind-ui pagefind-init" data-pagefind-ui data-bundle-path="/pagefind/" data-ui-options="{&quot;showImages&quot;:false,&quot;excerptLength&quot;:15,&quot;resetStyles&quot;:false}"></div> <script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.Dp02Itiv.js"></script> <div class="search-close">
+Press <kbd>Esc</kbd> or click anywhere to close
+</div> </div> </div> </aside> <script>
+  const magnifyingGlass = document.getElementById("magnifying-glass");
+  const backdrop = document.getElementById("backdrop");
+
+  function openPagefind() {
+    const searchDiv = document.getElementById("search");
+    const search = searchDiv.querySelector("input");
+    setTimeout(() => {
+      search.focus();
+    }, 0);
+    backdrop?.classList.remove("invisible");
+    backdrop?.classList.add("visible");
+  }
+
+  function closePagefind() {
+    const search = document.getElementById("search");
+    search.value = "";
+    backdrop?.classList.remove("visible");
+    backdrop?.classList.add("invisible");
+  }
+
+  // open pagefind
+  magnifyingGlass?.addEventListener("click", () => {
+    openPagefind();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/") {
+      e.preventDefault();
+      openPagefind();
+    } else if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+      e.preventDefault();
+      openPagefind();
+    }
+  });
+
+  // close pagefind
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closePagefind();
+    }
+  });
+
+  // close pagefind when searched result(link) clicked
+  document.addEventListener("click", (event) => {
+    if (event.target.classList.contains("pagefind-ui__result-link")) {
+      closePagefind();
+    }
+  });
+
+  backdrop?.addEventListener("click", (event) => {
+    if (!event.target.closest("#pagefind-container")) {
+      closePagefind();
+    }
+  });
+
+  // prevent form submission
+  const form = document.getElementById("form");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+  });
+</script> </body></html>

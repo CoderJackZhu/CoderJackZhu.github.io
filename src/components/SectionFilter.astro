@@ -1,0 +1,41 @@
+---
+import { getCollection } from "astro:content";
+
+interface Props {
+  active?: string;
+}
+
+const { active } = Astro.props;
+const preferredOrder = ["技术与工程", "学习与研究", "思考与随笔", "经历与记录"];
+const posts = (await getCollection("blog")).filter((post) => !post.data.draft);
+
+const counts = new Map<string, number>();
+for (const post of posts) {
+  counts.set(post.data.section, (counts.get(post.data.section) ?? 0) + 1);
+}
+
+const sections = [...counts.keys()].sort((a, b) => {
+  const ai = preferredOrder.indexOf(a);
+  const bi = preferredOrder.indexOf(b);
+  if (ai !== -1 && bi !== -1) return ai - bi;
+  if (ai !== -1) return -1;
+  if (bi !== -1) return 1;
+  return a.localeCompare(b, "zh-CN");
+});
+---
+
+<nav class="section-filter" aria-label="按栏目筛选文章">
+  <a href="/blog/" aria-current={!active ? "page" : undefined}>
+    全部 <span class="section-count">{posts.length}</span>
+  </a>
+  {
+    sections.map((section) => (
+      <a
+        href={`/blog/section/${encodeURIComponent(section)}/`}
+        aria-current={active === section ? "page" : undefined}
+      >
+        {section} <span class="section-count">{counts.get(section)}</span>
+      </a>
+    ))
+  }
+</nav>

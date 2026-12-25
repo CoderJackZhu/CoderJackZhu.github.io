@@ -5,6 +5,7 @@ import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
 import ArrowCard from "@components/ArrowCard.astro";
 import Pagination from "@components/Pagination.astro";
+import SectionFilter from "@components/SectionFilter.astro";
 import siteConfig from "@lib/site-config";
 
 const blogCopy = siteConfig.pages.blog;
@@ -30,6 +31,7 @@ const { page } = Astro.props as { page: Page<CollectionEntry<"blog">> };
         <h1>{blogCopy.heading}</h1>
         <p>{blogCopy.description}</p>
       </header>
+      <SectionFilter />
       <div class="section-head">
         <h2>{blogCopy.sectionHeading}</h2>
         <span>第 {page.currentPage} 页</span>

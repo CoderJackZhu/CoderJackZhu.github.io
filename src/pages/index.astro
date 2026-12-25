@@ -32,17 +32,47 @@ const works = (await getCollection("works"))
       </div>
       <div class="intro-note">
         <p>
-          从一个想法，到可以使用的产品、<br
+          代表软件与开源项目、工程复盘，<br
             class="desktop-break"
-          />可以分享的内容。
+          />以及这几年的写作记录。
         </p>
         <div class="intro-links">
-          <a href="#selected-reading"
-            >先看文章 <span aria-hidden="true">↓</span></a
+          <a href="#selected-work"
+            >先看作品 <span aria-hidden="true">↓</span></a
+          ><a href="#selected-reading"
+            >精选文章 <span aria-hidden="true">↓</span></a
           ><a href="/about/">关于我 <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </header>
+    {
+      works.length > 0 && (
+        <section
+          class="home-section"
+          id="selected-work"
+          aria-labelledby="work-heading"
+        >
+          <div class="section-head section-head-linked">
+            <>
+              <h2 id="work-heading">{home.workHeading}</h2>
+              <a href="/works/">
+                全部作品 <span aria-hidden="true">→</span>
+              </a>
+            </>
+          </div>
+          <div
+            class:list={[
+              "work-grid",
+              { "work-grid-single": works.length === 1 },
+            ]}
+          >
+            {works.map((entry, index) => (
+              <WorkCard entry={entry} priority={index === 0} />
+            ))}
+          </div>
+        </section>
+      )
+    }
     {
       featured.length > 0 && (
         <section
@@ -68,34 +98,6 @@ const works = (await getCollection("works"))
                   阅读全文 <span aria-hidden="true">→</span>
                 </span>
               </a>
-            ))}
-          </div>
-        </section>
-      )
-    }
-    {
-      works.length > 0 && (
-        <section
-          class="home-section"
-          id="selected-work"
-          aria-labelledby="work-heading"
-        >
-          <div class="section-head section-head-linked">
-            <>
-              <h2 id="work-heading">{home.workHeading}</h2>
-              <a href="/works/">
-                全部作品 <span aria-hidden="true">→</span>
-              </a>
-            </>
-          </div>
-          <div
-            class:list={[
-              "work-grid",
-              { "work-grid-single": works.length === 1 },
-            ]}
-          >
-            {works.map((entry, index) => (
-              <WorkCard entry={entry} priority={index === 0} />
             ))}
           </div>
         </section>

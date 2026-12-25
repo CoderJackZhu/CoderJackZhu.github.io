@@ -69,12 +69,21 @@ const { title, description, image = "/og-image.png" } = Astro.props;
     addCopyCodeButtons();
 
     const backToTop = document.getElementById("back-to-top");
-    backToTop?.addEventListener("click", (event) => scrollToTop(event));
+    if (backToTop && !backToTop.dataset.bound) {
+      backToTop.dataset.bound = "true";
+      backToTop.addEventListener("click", (event) => scrollToTop(event));
+    }
 
     const backToPrev = document.getElementById("back-to-prev");
-    backToPrev?.addEventListener("click", () => window.history.back());
+    if (backToPrev && !backToPrev.dataset.bound) {
+      backToPrev.dataset.bound = "true";
+      backToPrev.addEventListener("click", () => window.history.back());
+    }
 
-    document.addEventListener("scroll", onScroll);
+    if (!window.__headScrollBound) {
+      window.__headScrollBound = true;
+      document.addEventListener("scroll", onScroll, { passive: true });
+    }
   }
 
   function animate() {

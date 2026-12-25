@@ -1,0 +1,60 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/Container.astro";
+import ArrowCard from "@components/ArrowCard.astro";
+import SectionFilter from "@components/SectionFilter.astro";
+import siteConfig from "@lib/site-config";
+
+const blogCopy = siteConfig.pages.blog;
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("blog"))
+    .filter((post) => !post.data.draft)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+  const sections = [...new Set(posts.map((post) => post.data.section))];
+  return sections.map((section) => ({
+    params: { section },
+    props: {
+      section,
+      posts: posts.filter((post) => post.data.section === section),
+    },
+  }));
+}
+
+const { section, posts } = Astro.props as {
+  section: string;
+  posts: CollectionEntry<"blog">[];
+};
+---
+
+<Layout
+  title={`${section} · ${blogCopy.title}`}
+  description={`${section}栏目的全部文章，按发布日期倒序排列。`}
+>
+  <Container>
+    <aside data-pagefind-ignore>
+      <header class="archive-head">
+        <p class="eyebrow">{blogCopy.eyebrow}</p>
+        <h1>{blogCopy.heading}</h1>
+        <p>{blogCopy.description}</p>
+      </header>
+      <SectionFilter active={section} />
+      <div class="section-head">
+        <h2>{section}</h2>
+        <span>{posts.length} {blogCopy.postsLabel}</span>
+      </div>
+      <ol class="post-list">
+        {
+          posts.map((post) => (
+            <li>
+              <ArrowCard entry={post} />
+            </li>
+          ))
+        }
+      </ol>
+      <a class="more" href="/blog/">← 查看全部文章</a>
+    </aside>
+  </Container>
+</Layout>

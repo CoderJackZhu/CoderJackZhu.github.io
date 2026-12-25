@@ -40,6 +40,18 @@ const works = (await getCollection("works"))
         <dl class="about-note">
           <dt>站点</dt>
           <dd>jackzhu.top</dd>
+          {
+            siteConfig.about.email && (
+              <>
+                <dt>联系</dt>
+                <dd>
+                  <a href={`mailto:${siteConfig.about.email}`}>
+                    {siteConfig.about.email}
+                  </a>
+                </dd>
+              </>
+            )
+          }
           <dt>站内漫游</dt>
           <dd>
             <a href="/blog/">全部文章</a> · <a href="/photos/">照片</a> · <a

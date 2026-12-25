@@ -92,6 +92,7 @@ export interface SiteConfig {
   };
   footerLinks: FooterLinkConfig[];
   about: {
+    email?: string;
     paragraphs: string[];
     workHeading: string;
   };

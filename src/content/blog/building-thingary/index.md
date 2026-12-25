@@ -2,6 +2,7 @@
 title: 从自用工具到开源项目：我做 Thingary 的这段过程
 description: 记账坚持不下来，又总想知道什么时候才能不用上班，于是我做了物谱。聊聊这个软件怎么一步步长出来，哪些地方返过工，以及最后为什么选择开源。
 date: 2026-10-21
+updated: 2026-12-25
 section: 技术与工程
 legacyPath: /2026/10/21/building-thingary/
 cover: /works/thingary-overview.jpg
@@ -139,4 +140,4 @@ AI 参与了物谱大量的实现工作。一个想法提出以后，很快就�
 
 ---
 
-物谱目前支持 Mac 和 Windows，开源免费。可以在[产品网站](https://thingary.jackzhu.top/)下载，也可以先看[B站介绍视频](https://www.bilibili.com/video/BV16DnN6KE77/)。源码在 [GitHub](https://github.com/CoderJackZhu/Thingary)。
+物谱目前支持 macOS、Windows 与 Android（v0.1.1 公开测试），开源免费。可以在[产品网站](https://thingary.jackzhu.top/)下载，也可以先看[B站介绍视频](https://www.bilibili.com/video/BV16DnN6KE77/)。源码在 [GitHub](https://github.com/CoderJackZhu/Thingary)。

@@ -7,28 +7,34 @@ const sinceYear = new Date(footer.since).getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="footer-row">
-    <span>© {sinceYear}–{new Date().getFullYear()} {footer.author}</span>
-    <a href={footer.icpUrl}>{footer.icp}</a>
-    <a href={footer.cdnUrl}>{footer.cdnNote}</a>
-  </div>
+  <nav class="footer-row footer-links" aria-label="页脚链接">
+    {footerLinks.map((link) => (
+      <a
+        href={link.href}
+        target={link.href.startsWith("http") ? "_blank" : undefined}
+        rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+      >
+        {link.label}
+      </a>
+    ))}
+  </nav>
 
   {footer.showRuntime && (
     <div class="footer-row footer-stats">
       <span id="site-runtime">本站已运行 …</span>
       {footer.showVisitor && (
         <>
-          <span id="busuanzi_container_site_uv">访客数 <span id="busuanzi_value_site_uv"></span> 人</span>
-          <span id="busuanzi_container_site_pv">总访问量 <span id="busuanzi_value_site_pv"></span> 次</span>
+          <span id="busuanzi_container_site_uv" hidden>访客数 <span id="busuanzi_value_site_uv"></span> 人</span>
+          <span id="busuanzi_container_site_pv" hidden>总访问量 <span id="busuanzi_value_site_pv"></span> 次</span>
         </>
       )}
     </div>
   )}
 
-  <div class="footer-row">
-    {footerLinks.map((link) => (
-      <a href={link.href}>{link.label}</a>
-    ))}
+  <div class="footer-row footer-meta">
+    <span>© {sinceYear}–{new Date().getFullYear()} {footer.author}</span>
+    <a href={footer.icpUrl} target="_blank" rel="noopener noreferrer">{footer.icp}</a>
+    <a href={footer.cdnUrl} target="_blank" rel="noopener noreferrer">{footer.cdnNote}</a>
   </div>
 
   <BackToTop />
@@ -47,7 +53,10 @@ const sinceYear = new Date(footer.since).getFullYear();
         el.textContent = `本站已运行 ${y} 年 ${d} 天`;
       };
       updateRuntime();
-      document.addEventListener("astro:after-swap", updateRuntime);
+      if (!window.__siteRuntimeBound) {
+        window.__siteRuntimeBound = true;
+        document.addEventListener("astro:after-swap", updateRuntime);
+      }
     })();
   </script>
 )}
@@ -55,24 +64,51 @@ const sinceYear = new Date(footer.since).getFullYear();
 {footer.showVisitor && (
   <script is:inline>
     (() => {
+      const applyCounts = (uvVal, pvVal) => {
+        const uvBox = document.getElementById("busuanzi_container_site_uv");
+        const pvBox = document.getElementById("busuanzi_container_site_pv");
+        const uv = document.getElementById("busuanzi_value_site_uv");
+        const pv = document.getElementById("busuanzi_value_site_pv");
+        if (uvBox && uv && uvVal) {
+          uv.textContent = String(uvVal);
+          uvBox.hidden = false;
+        }
+        if (pvBox && pv && pvVal) {
+          pv.textContent = String(pvVal);
+          pvBox.hidden = false;
+        }
+      };
+
       const fetchCount = () => {
+        if (window.__busuanziLastData) {
+          applyCounts(window.__busuanziLastData.site_uv, window.__busuanziLastData.site_pv);
+        }
         const cb = "BusuanziCallback_" + Math.floor(1e12 * Math.random());
+        const s = document.createElement("script");
+        const cleanup = () => {
+          try { delete window[cb]; } catch (e) {}
+          s.remove();
+        };
         window[cb] = (data) => {
           try {
-            const uv = document.getElementById("busuanzi_value_site_uv");
-            const pv = document.getElementById("busuanzi_value_site_pv");
-            if (uv && data.site_uv) uv.textContent = data.site_uv;
-            if (pv && data.site_pv) pv.textContent = data.site_pv;
+            if (data && (data.site_uv || data.site_pv)) {
+              window.__busuanziLastData = data;
+              applyCounts(data.site_uv, data.site_pv);
+            }
           } catch (e) {}
-          try { delete window[cb]; } catch (e) {}
+          cleanup();
         };
-        const s = document.createElement("script");
-        s.src = "//busuanzi.ibruce.info/busuanzi?jsonpCallback=" + cb;
+        s.onerror = cleanup;
+        s.src = "https://busuanzi.ibruce.info/busuanzi?jsonpCallback=" + cb;
         s.async = true;
         document.head.appendChild(s);
       };
+
       fetchCount();
-      document.addEventListener("astro:after-swap", fetchCount);
+      if (!window.__busuanziBound) {
+        window.__busuanziBound = true;
+        document.addEventListener("astro:after-swap", fetchCount);
+      }
     })();
   </script>
 )}

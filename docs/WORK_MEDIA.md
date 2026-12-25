@@ -8,3 +8,4 @@
 
 - `yidiandian-cover.jpg`：由 AIVideoFactory 的 `runs/yidiandian-mv/publish/cover-16x9.png` 转为 JPEG（1920×1080），与 B站视频 BV1xgxd6PE6D 对应。封面不含歌名和演唱者；歌曲出处写在作品页说明里。
 - `memory-mv-cover.jpg`：由 AIVideoFactory 的 `runs/memory-mv/publish/cover-16x9.png` 转为 JPEG（1920×1080），与 B站视频 BV1Y44G64Emj 对应。封面不含歌名和演唱者；歌曲出处写在作品页说明里。
+- `modern-xdu-thesis-preview.png`：原样复制自 `modern-xdu-thesis` 仓库的 `docs/images/preview.png`（1595×753），为硕士默认模板的虚构样例渲染预览。

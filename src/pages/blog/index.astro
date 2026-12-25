@@ -4,6 +4,7 @@ import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
 import ArrowCard from "@components/ArrowCard.astro";
 import Pagination from "@components/Pagination.astro";
+import SectionFilter from "@components/SectionFilter.astro";
 import siteConfig from "@lib/site-config";
 import type { Page } from "astro";
 
@@ -41,6 +42,7 @@ const page: Page<CollectionEntry<"blog">> = {
         <h1>{blogCopy.heading}</h1>
         <p>{blogCopy.description}</p>
       </header>
+      <SectionFilter />
       <div class="section-head">
         <h2>{blogCopy.sectionHeading}</h2>
         <span>{page.total} {blogCopy.postsLabel}</span>

@@ -190,9 +190,10 @@ for (const width of [360, 390, 768, 1440]) {
     const nav = page.locator(".site-nav");
     const controls = [
       brand,
-      nav.getByRole("link", { name: "文章", exact: true }),
-      nav.getByRole("link", { name: "关于", exact: true }),
       nav.getByRole("link", { name: "作品", exact: true }),
+      nav.getByRole("link", { name: "文章", exact: true }),
+      nav.getByRole("link", { name: "友链", exact: true }),
+      nav.getByRole("link", { name: "关于", exact: true }),
       nav.getByRole("link", { name: "GitHub", exact: true }),
       nav.getByRole("button", { name: "搜索" }),
       page.locator("#theme-toggle"),
@@ -220,7 +221,7 @@ for (const width of [360, 390, 768, 1440]) {
   });
 }
 
-test("首页先展示精选文章，再展示代表项目与不重复的最近写作", async ({
+test("首页先展示代表项目，再展示精选文章与不重复的最近写作", async ({
   page,
 }) => {
   await page.goto("/");
@@ -232,14 +233,14 @@ test("首页先展示精选文章，再展示代表项目与不重复的最近�
   const recent = newestPosts.filter(
     (post) => !selected.includes(post.legacyPath),
   );
-  const readingTop = await rect(
-    page.locator('section[aria-labelledby="reading-heading"]'),
-  );
   const workTop = await rect(
     page.locator('section[aria-labelledby="work-heading"]'),
   );
-  expect(readingTop.top).toBeLessThan(workTop.top);
-  await expect(page.locator(".work-card")).toHaveCount(1);
+  const readingTop = await rect(
+    page.locator('section[aria-labelledby="reading-heading"]'),
+  );
+  expect(workTop.top).toBeLessThan(readingTop.top);
+  await expect(page.locator(".work-card")).toHaveCount(2);
   await expect(
     page.locator('.work-card a[href="/works/on-policy-distillation/"]'),
   ).toHaveCount(0);
@@ -389,6 +390,7 @@ test("键盘可依序聚焦主导航控件且具可访问名称", async ({ page 
     "Jack's Blog",
     "作品",
     "文章",
+    "友链",
     "关于",
     "GitHub",
     "搜索",
@@ -448,6 +450,7 @@ for (const width of [360, 390, 768, 1440]) {
     for (const url of [
       "/works/",
       "/works/thingary/",
+      "/works/modern-xdu-thesis/",
       "/works/on-policy-distillation/",
       "/about/",
     ]) {
@@ -498,7 +501,7 @@ test("从首页进入作品、返回与主题搜索可连续使用", async ({ pa
   await page.keyboard.press("Escape");
   await page.locator(".article-back").click();
   await expect(page).toHaveURL(/\/works\/$/);
-  await expect(page.locator(".work-card")).toHaveCount(2);
+  await expect(page.locator(".work-card")).toHaveCount(5);
   await page
     .getByRole("navigation", { name: "主导航" })
     .getByRole("link", { name: "文章", exact: true })
@@ -506,6 +509,12 @@ test("从首页进入作品、返回与主题搜索可连续使用", async ({ pa
   await expect(
     page.locator('nav[aria-label="主导航"] a[aria-current="page"]'),
   ).toHaveText("文章");
+  await page
+    .getByRole("navigation", { name: "按栏目筛选文章" })
+    .getByRole("link", { name: /技术与工程/ })
+    .click();
+  await expect(page.locator(".section-head h2")).toHaveText("技术与工程");
+  await expect(page.locator(".post-list > li").first()).toBeVisible();
 });
 
 test("视频使用已发布链接，章节锚点和分享图完整", async ({ page }) => {

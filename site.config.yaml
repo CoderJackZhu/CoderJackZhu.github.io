@@ -14,6 +14,7 @@ site:
 nav:
   - { label: "作品", href: "/works/" }
   - { label: "文章", href: "/blog/" }
+  - { label: "友链", href: "/link/" }
   - { label: "关于", href: "/about/" }
   - { label: "GitHub", href: "https://github.com/CoderJackZhu" }
 
@@ -27,13 +28,13 @@ socials:
 # 友链（朋友）
 friendLinks:
   - { name: 六个骨头, link: "https://sixbones.dev/", descr: "飞桨开发者专家" }
-  - { name: 散步, link: "https://www.aispacewalk.cn/", descr: "开源社区算法工程师" }
   - { name: Evan CHEN, link: "https://lhchen.top/", descr: "直博清深的图表示学习、语音驱动、动作生成大牛" }
   - { name: BB酱, link: "https://www.bbbbchan.com/", descr: "南开大学分割领域强者" }
-  - { name: sund, link: "http://www.sund-xys.cn/", descr: "西交网络&无线&侧信道大爹" }
-  - { name: 冉崇治, link: "http://resetran.top/", descr: "王者打野贼溜的NeRF研究者" }
   - { name: 冯玉龙, link: "http://bestxinyu.com/", descr: "又一个大佬" }
   - { name: 西电浪潮俱乐部, link: "http://www.xdu-inspur.cn", descr: "在西电的技术性交流社团" }
+  - { name: 冉崇治, link: "http://resetran.top/", descr: "王者打野贼溜的NeRF研究者" }
+  - { name: 散步, link: "https://www.aispacewalk.cn/", descr: "开源社区算法工程师" }
+  - { name: sund, link: "http://www.sund-xys.cn/", descr: "西交网络&无线&侧信道大爹" }
   - { name: 破碎羽翼, link: "https://miroier.github.io/", descr: "中科院软件所破碎羽翼" }
 
 # 页脚
@@ -59,6 +60,7 @@ footerLinks:
 
 # 关于页文案（每段一行）
 about:
+  email: "hi@jackzhu.top"
   workHeading: "最近在做"
   paragraphs:
     - "Jack，一名 LLM Agent 工程师（算法工程师），西安电子科技大学人工智能本硕。"
@@ -74,18 +76,18 @@ linkSubtitle: "做有价值的事情产生连接。"
 # home 的页面标题直接复用 site.title，不在此重复定义。
 pages:
   home:
-    eyebrow: "Jack · Build & share"
+    eyebrow: "LLM Agent · 算法工程 · 独立软件"
     introduction: "我是 Jack。"
-    lead: "关注 AI Agent，也把想法做成产品与内容。"
+    lead: "LLM Agent 工程师，平时做系统、写开源工具，也记录真实踩坑与思考。"
     workHeading: "代表项目"
     readingHeading: "精选文章"
     featuredPosts:
-      - path: "/2026/06/20/SkillEvolver自进化实验复盘/"
-        note: "从失败的实验里，留下可靠的评测"
-        summary: "从自动改进 Prompt Skill 的尝试出发，记录评测、消融和跨模型迁移如何改变了项目方向。"
-      - path: "/2026/06/10/Codex造零件Hermes养系统/"
-        note: "从一次任务，走向长期运行的系统"
-        summary: "以个人注意力调度系统为例，记录如何组织长期上下文、开发任务与运行反馈。"
+      - path: "/2026/10/21/building-thingary/"
+        note: "把自用工具做成开源跨端软件"
+        summary: "记录 Thingary 从物品档案到资产盘点与目标规划的迭代过程，包括主动删掉复杂功能的取舍与数据备份修复。"
+      - path: "/2026/09/04/几个小时迁移一个六年博客之后我怎样理解AI Coding/"
+        note: "一次真实生产迁移里的 AI Coding 复盘"
+        summary: "以六年 Hexo 博客迁移到 Astro 为例，拆解 AI Coding 擅长什么、容易在哪出错，以及开发者真正需要把控的边界。"
     heading: "最近写作"
     subtitle: "Latest writing"
     more: "查看全部 {count} 篇文章 →"

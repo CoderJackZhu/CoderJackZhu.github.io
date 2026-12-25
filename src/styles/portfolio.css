@@ -12,21 +12,21 @@ html.dark {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 290px;
   align-items: end;
-  gap: 48px;
-  padding: 68px 0 60px;
+  gap: 44px;
+  padding: 48px 0 44px;
 }
 .home-intro .eyebrow {
   color: var(--accent);
 }
 .home-intro h1 {
   margin: 0;
-  font: 650 clamp(46px, 5vw, 68px)/1.18 var(--display);
-  letter-spacing: -0.045em;
+  font: 650 clamp(38px, 4.4vw, 54px)/1.18 var(--display);
+  letter-spacing: -0.04em;
 }
 .home-lead {
-  margin: 20px 0 0;
-  max-width: 480px;
-  font-size: 20px;
+  margin: 16px 0 0;
+  max-width: 540px;
+  font-size: 18px;
   line-height: 1.7;
   color: var(--muted);
 }
@@ -133,7 +133,7 @@ html.dark {
   justify-content: space-between;
   gap: 12px;
   color: var(--muted);
-  font: 11px/1.5 var(--mono);
+  font: 12px/1.5 var(--mono);
   margin-bottom: 10px;
 }
 .work-card h3 {
@@ -168,7 +168,7 @@ html.dark {
   padding: 0;
   margin: auto 0 20px;
   color: var(--work-ink);
-  font-size: 11px;
+  font-size: 12px;
 }
 .work-tags li {
   padding: 3px 8px;
@@ -285,7 +285,7 @@ html.dark {
 }
 .work-status {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   padding-top: 4px;
 }
 .work-figure {
@@ -486,10 +486,10 @@ html.dark {
 }
 @media (max-width: 560px) {
   .nav-links {
-    gap: 18px;
+    gap: 12px;
   }
   .site-nav {
-    gap: 10px;
+    gap: 8px;
   }
   .work-grid,
   .selected-reading {

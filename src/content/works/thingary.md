@@ -1,9 +1,9 @@
 ---
 title: "Thingary · 物谱"
-description: "每月盘一次家底，看清资产变化，也看看离自己的生活目标还有多远。一个本地使用的桌面应用。"
-kind: "桌面软件"
+description: "每月盘一次家底，看清资产变化，也看看离自己的生活目标还有多远。支持 macOS、Windows 与 Android，资料留在本地。"
+kind: "跨端软件"
 year: "2026"
-status: "公开测试中"
+status: "公开测试中 · v0.1.1"
 cover: "/works/thingary-overview.jpg"
 coverAlt: "物谱总览：账户净资产、变化趋势和目标，画面为虚构样例资料"
 coverWidth: 1440
@@ -11,7 +11,7 @@ coverHeight: 968
 caption: "物谱的总览界面。截图来自独立样例身份，所有资料均为虚构。"
 order: 1
 featured: true
-tags: ["本地使用", "macOS / Windows", "开源"]
+tags: ["本地使用", "macOS / Windows / Android", "开源"]
 links:
   - label: "访问产品网站"
     href: "https://thingary.jackzhu.top/"
@@ -61,6 +61,6 @@ relatedPosts:
 
 ## 当前状态
 
-物谱处于公开测试阶段，提供 macOS 与 Windows 安装包。具体版本、支持范围与已知限制以[产品网站](https://thingary.jackzhu.top/)和[发布记录](https://github.com/CoderJackZhu/Thingary/releases)为准。
+物谱目前为 v0.1.1 公开测试版，提供 macOS、Windows 与 Android 安装包。具体版本、支持范围与已知限制以[产品网站](https://thingary.jackzhu.top/)和[发布记录](https://github.com/CoderJackZhu/Thingary/releases)为准。
 
 项目持续围绕真实使用中的记录、核对和规划流程迭代。主资料库本身未加密，备份可选择加密；相关边界在[隐私与资料安全说明](https://thingary.jackzhu.top/guide/#privacy)中公开列出。

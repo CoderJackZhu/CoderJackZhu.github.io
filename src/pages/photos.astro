@@ -41,46 +41,64 @@ const copy = siteConfig.pages.photos;
     <img class="photo-lightbox-img" src="" alt="" />
   </div>
 
-  <script>
-    const lightbox = document.getElementById("photo-lightbox") as HTMLDivElement | null;
-    const lightboxImage = lightbox?.querySelector<HTMLImageElement>(".photo-lightbox-img");
-    const closeButton = lightbox?.querySelector<HTMLButtonElement>(".photo-lightbox-close");
-    let lastFocused: HTMLElement | null = null;
+  <script is:inline>
+    (() => {
+      let lastFocused = null;
 
-    function openLightbox(trigger: HTMLElement) {
-      const src = trigger?.dataset.src;
-      const alt = trigger?.querySelector("img")?.getAttribute("alt") ?? "";
-      if (!lightbox || !lightboxImage || !src) return;
+      const getElements = () => {
+        const lightbox = document.getElementById("photo-lightbox");
+        return {
+          lightbox,
+          lightboxImage: lightbox?.querySelector(".photo-lightbox-img"),
+          closeButton: lightbox?.querySelector(".photo-lightbox-close"),
+        };
+      };
 
-      lastFocused = trigger;
-      lightboxImage.src = src;
-      lightboxImage.alt = alt;
-      lightbox.classList.add("is-open");
-      document.body.style.overflow = "hidden";
-      closeButton?.focus();
-    }
+      const openLightbox = (trigger) => {
+        const { lightbox, lightboxImage, closeButton } = getElements();
+        const src = trigger?.dataset.src;
+        const alt = trigger?.querySelector("img")?.getAttribute("alt") ?? "";
+        if (!lightbox || !lightboxImage || !src) return;
 
-    function closeLightbox() {
-      if (!lightbox) return;
-      lightbox.classList.remove("is-open");
-      document.body.style.overflow = "";
-      lastFocused?.focus();
-    }
+        lastFocused = trigger;
+        lightboxImage.src = src;
+        lightboxImage.alt = alt;
+        lightbox.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        closeButton?.focus();
+      };
 
-    document.querySelectorAll(".photo-card").forEach((trigger) => {
-      trigger.addEventListener("click", () => openLightbox(trigger as HTMLElement));
-    });
+      const closeLightbox = () => {
+        const { lightbox } = getElements();
+        if (!lightbox || !lightbox.classList.contains("is-open")) return;
+        lightbox.classList.remove("is-open");
+        document.body.style.overflow = "";
+        lastFocused?.focus();
+      };
 
-    closeButton?.addEventListener("click", closeLightbox);
+      const bindPhotos = () => {
+        const { lightbox, closeButton } = getElements();
+        if (!lightbox || lightbox.dataset.bound) return;
+        lightbox.dataset.bound = "true";
 
-    lightbox?.addEventListener("click", (event) => {
-      if (event.target === lightbox) closeLightbox();
-    });
+        document.querySelectorAll(".photo-card").forEach((trigger) => {
+          trigger.addEventListener("click", () => openLightbox(trigger));
+        });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && lightbox?.classList.contains("is-open")) {
-        closeLightbox();
+        closeButton?.addEventListener("click", closeLightbox);
+        lightbox.addEventListener("click", (event) => {
+          if (event.target === lightbox) closeLightbox();
+        });
+      };
+
+      bindPhotos();
+      if (!window.__photoLightboxBound) {
+        window.__photoLightboxBound = true;
+        document.addEventListener("astro:page-load", bindPhotos);
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeLightbox();
+        });
       }
-    });
+    })();
   </script>
 </Layout>

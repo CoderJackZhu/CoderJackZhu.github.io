@@ -9,7 +9,7 @@ coverAlt: "视频封面：小猫捧着雪球，球里是两人一起看雪人的
 coverWidth: 1920
 coverHeight: 1080
 caption: "2026 年 11 月发布于 B站。歌曲为王贰浪《把回忆拼好给你》，本片为非商业二创，视频含 AI 辅助生成内容。"
-order: 4
+order: 5
 featured: false
 tags: ["代码动画", "Canvas", "歌曲二创"]
 links:
